@@ -20,6 +20,7 @@ local LINK_HIGHLIGHT_REDRAW_DELAY = 0.2
 -- www.google.com / www.google.co.jp / www.google.com.au など
 local GOOGLE_HOST_PATTERNS = { "^www%.google%.%a+$", "^www%.google%.co%.%a+$", "^www%.google%.com%.%a+$" }
 local GOOGLE_SEARCH_PATH = "/search"
+local GOOGLE_CALENDAR_HOST = "calendar.google.com"
 -- 通常の検索結果の見出し（h3）のクラス。動画・ニュース・X の投稿などのカードは別のクラスなので候補にしない
 local RESULT_HEADING_CLASS = "LC20lb"
 -- AI による概要の「もっと見る」ボタンのクラス。これも候補にする
@@ -42,6 +43,17 @@ function M.isGoogleSearch(url)
     if host:match(pattern) then return true end
   end
   return false
+end
+
+function M.isGoogleCalendar(url)
+  local host = url:match("^https?://([^/]+)")
+  return host == GOOGLE_CALENDAR_HOST
+end
+
+-- Google Calendar は j/k を含む独自ショートカットを持ち、検索候補の表示中は AX 上のフォーカスが
+-- 入力欄から候補へ移ることがある。修飾なしの j/k はサイト側へ渡し、検索文字の入力を妨げない。
+function M.shouldPassThrough(url, char, shift, ctrl)
+  return M.isGoogleCalendar(url) and (char == "j" or char == "k") and not shift and not ctrl
 end
 
 -- スクロール { scroll = 1 | -1 }、リンクの選択移動 { select = 1 | -1 }、矢印キー { key = "down" | "up" }、
@@ -386,6 +398,7 @@ local function onKeyDown(e)
   local webArea = not editable and webAreaOf(focused)
   -- アドレスバー以外のブラウザ UI（タブ・サイドバー等）にフォーカスがあるときも素通しする
   if not editable and not webArea then return false end
+  if webArea and M.shouldPassThrough(urlOf(webArea), char, flags.shift == true, flags.ctrl == true) then return false end
   local action = M.decide(char, flags.shift == true, editable, flags.ctrl == true)
   if not action then return false end
   if action.blur then
@@ -431,6 +444,15 @@ if not hs then
   assert(M.isGoogleSearch("https://www.google.com.au/search?q=a"))
   assert(not M.isGoogleSearch("https://www.google.com.evil.example/search?q=a"))
   assert(not M.isGoogleSearch(""))
+
+  assert(M.isGoogleCalendar("https://calendar.google.com/calendar/u/0/r"))
+  assert(not M.isGoogleCalendar("https://calendar.google.com.evil.example/calendar/u/0/r"))
+  assert(not M.isGoogleCalendar("https://www.google.com/calendar"))
+  assert(M.shouldPassThrough("https://calendar.google.com/calendar/u/0/r", "k", false, false))
+  assert(M.shouldPassThrough("https://calendar.google.com/calendar/u/0/r", "j", false, false))
+  assert(not M.shouldPassThrough("https://calendar.google.com/calendar/u/0/r", "k", true, false))
+  assert(not M.shouldPassThrough("https://calendar.google.com/calendar/u/0/r", "k", false, true))
+  assert(not M.shouldPassThrough("https://www.google.com/search?q=test", "k", false, false))
 
   local function same(a, b)
     a, b = a or {}, b or {}
