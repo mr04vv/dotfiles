@@ -101,6 +101,7 @@
             {
               nixpkgs.overlays = [
                 (import ./overlays/mo.nix)
+                (import ./overlays/mise.nix)
                 (import ./overlays/terminal-browser.nix)
                 (import ./overlays/pipx.nix)
                 (import ./overlays/devin.nix)
