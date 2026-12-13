@@ -60,6 +60,11 @@
       # Utilities
       "flux-app"            # Blue light filter (f.lux)
       "hammerspoon"         # Automation tool
+      "google-chrome"       # Browser
+      "google-japanese-ime" # Google Japanese Input
+      "mac-mouse-fix"       # Mouse gestures / smooth scrolling
+      "rex-app"             # Rex terminal multiplexer
+      "displaylink"         # DisplayLink Manager
     ];
 
     # CLI tools via Homebrew (if not available in nixpkgs)
