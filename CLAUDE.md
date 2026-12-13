@@ -35,7 +35,7 @@ git add <new-file>.nix
 
 ## Conventions
 
-- Platform-specific code uses `pkgs.stdenv.isDarwin` / `pkgs.stdenv.isLinux` conditionals
+- Platform-specific code uses `pkgs.stdenv.hostPlatform.isDarwin` / `pkgs.stdenv.hostPlatform.isLinux` conditionals
 - Host-specific overrides go in `hosts/<name>.nix`, shared config goes in `modules/home/`
 - Neovim config is fully declarative Lua embedded in `neovim.nix` (not external config files)
 - Claude Code / Codex config (`~/.claude`, `~/.codex`) is not managed here; it lives in the separate `mr04vv/agent-config` repo and is symlinked by its `install.sh`

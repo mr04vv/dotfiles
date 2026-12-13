@@ -65,7 +65,7 @@ in
     noto-fonts-cjk-sans   # CJK (Chinese, Japanese, Korean) Sans
     noto-fonts-cjk-serif  # CJK Serif
     # Color Emoji (macOS gets the sbix build; the stock CBDT one would shadow it)
-    (if stdenv.isDarwin then notoColorEmojiSbix else noto-fonts-color-emoji)
+    (if stdenv.hostPlatform.isDarwin then notoColorEmojiSbix else noto-fonts-color-emoji)
 
     # Optional: Nerd Fonts version of JetBrains Mono (includes icons)
     # (nerdfonts.override { fonts = [ "JetBrainsMono" ]; })
@@ -73,7 +73,7 @@ in
 
   # macOS: Install fonts to ~/Library/Fonts
   # Linux: Fonts are automatically available through home.packages
-  home.activation = pkgs.lib.mkIf pkgs.stdenv.isDarwin {
+  home.activation = pkgs.lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
     installFonts = config.lib.dag.entryAfter ["writeBoundary"] ''
       echo "Installing fonts to ~/Library/Fonts..."
       mkdir -p "$HOME/Library/Fonts"

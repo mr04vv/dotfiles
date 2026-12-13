@@ -249,7 +249,7 @@
       # WezTerm は OSC 7 で通知された CWD を新規タブ・分割の初期ディレクトリに使う。
       # WezTerm は Windows 側アプリのため、WSL のパス (/home/...) ではなく
       # Windows から見える UNC パス (\\wsl.localhost\...) を file:// URI で送る必要がある。
-      ${pkgs.lib.optionalString pkgs.stdenv.isLinux ''
+      ${pkgs.lib.optionalString pkgs.stdenv.hostPlatform.isLinux ''
         if [[ -n "$WEZTERM_PANE" ]] && command -v wslpath >/dev/null 2>&1; then
           __wezterm_osc7() {
             local win_path

@@ -185,7 +185,7 @@
     # ============================================================================
     # Note: Some GUI apps may not be available in nixpkgs for macOS.
     # Those will need to be installed via other means or added to homebrew cask.
-  ] ++ (if pkgs.stdenv.isDarwin then [
+  ] ++ (if pkgs.stdenv.hostPlatform.isDarwin then [
     # macOS-specific GUI applications available in nixpkgs
     ghostty-bin # Ghostty terminal emulator
     shottr # Screenshot app with OCR and annotation

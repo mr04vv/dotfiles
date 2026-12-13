@@ -33,7 +33,7 @@ in
       inherit (src) url hash;
     };
 
-    nativeBuildInputs = final.lib.optionals final.stdenv.isDarwin [ final.unzip ];
+    nativeBuildInputs = final.lib.optionals final.stdenv.hostPlatform.isDarwin [ final.unzip ];
 
     sourceRoot = ".";
 

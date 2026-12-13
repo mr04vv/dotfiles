@@ -15,7 +15,7 @@
   # profile to PATH, so the bare name would not resolve. macOS + Ghostty 1.3+
   # only; the first run prompts for Automation permission. Tabs live outside
   # herdr and are not managed by it.
-  home.packages = lib.optionals pkgs.stdenv.isDarwin [
+  home.packages = lib.optionals pkgs.stdenv.hostPlatform.isDarwin [
     (pkgs.writeShellScriptBin "ghostty-browser" ''
       if [ -z "$1" ]; then
         echo "usage: ghostty-browser <URL>" >&2
@@ -33,7 +33,7 @@
     '')
   ];
 
-  home.file."Library/Application Support/com.mitchellh.ghostty/config" = lib.mkIf pkgs.stdenv.isDarwin {
+  home.file."Library/Application Support/com.mitchellh.ghostty/config" = lib.mkIf pkgs.stdenv.hostPlatform.isDarwin {
     force = true;
     text = ''
     # Fonts
