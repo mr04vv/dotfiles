@@ -13,6 +13,9 @@
       cleanup = "zap";  # Uninstall packages not listed
     };
 
+    # Also upgrade casks that self-update or have no pinned version
+    greedyCasks = true;
+
     # Taps (third-party repositories)
     taps = [
       # homebrew/cask and homebrew/cask-versions are no longer needed
