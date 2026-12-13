@@ -1,6 +1,11 @@
 { config, pkgs, neovim-nightly-overlay, ... }:
 
 let
+  # ruby-lsp builds a per-project composed bundle unless BUNDLE_GEMFILE is set,
+  # which cannot work with the read-only Nix Ruby. Point it at an empty Gemfile
+  # so it only indexes the project sources (no gems, no project Ruby version).
+  emptyGemfile = pkgs.writeText "Gemfile" "";
+
   arto-vim = pkgs.vimUtils.buildVimPlugin {
     name = "arto-vim";
     src = pkgs.fetchFromGitHub {
@@ -103,6 +108,7 @@ in
       gopls  # Go LSP
 
       # Formatters
+      ruby-lsp  # Ruby LSP
       stylua
       nixpkgs-fmt
       gofumpt  # Stricter gofmt
@@ -386,7 +392,12 @@ in
         },
       })
 
-      vim.lsp.enable({ "lua_ls", "nil_ls", "vtsls", "biome", "gopls" })
+      -- ruby-lsp (Ruby)
+      vim.lsp.config('ruby_lsp', {
+        cmd = { "env", "BUNDLE_GEMFILE=${emptyGemfile}", "ruby-lsp" },
+      })
+
+      vim.lsp.enable({ "lua_ls", "nil_ls", "vtsls", "biome", "gopls", "ruby_lsp" })
 
       -- nvim-cmp
       local cmp = require("cmp")
