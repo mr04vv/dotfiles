@@ -23,7 +23,6 @@
     # GUI Applications (Casks)
     casks = [
       # Browsers
-      "arc"
       "thebrowsercompany-dia"
       "firefox"
       "microsoft-edge"
@@ -32,7 +31,6 @@
       "bruno"               # API client
       "docker-desktop"      # Docker Desktop
       "postico"             # PostgreSQL GUI
-      "tableplus"           # Database GUI
       "sequel-ace"          # MySQL GUI
 
       # Design & Collaboration
@@ -51,17 +49,14 @@
       "logi-options+"       # Logitech Options+
 
       # Screen Recording
-      "screen-studio"       # Screen recorder
       "fayazara/tap/screendrop" # Screenshot + screen recorder
 
       # Keyboard Firmware
       "qmk-toolbox"         # QMK Toolbox
 
       # Utilities
-      "ngrok"               # Tunnel service
       "flux-app"            # Blue light filter (f.lux)
       "hammerspoon"         # Automation tool
-      "codexbar"            # Menu bar usage monitor for Codex/Claude
     ];
 
     # CLI tools via Homebrew (if not available in nixpkgs)

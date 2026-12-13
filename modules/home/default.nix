@@ -119,7 +119,6 @@
     # priority so the dedicated kubectl wins and minikube's copy is shadowed.
     (lib.lowPrio minikube) # Local Kubernetes
     terraform # Infrastructure as Code
-    ngrok # Tunneling service
 
     # ============================================================================
     # Databases
