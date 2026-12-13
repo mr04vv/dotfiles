@@ -20,6 +20,8 @@ in
 {
   programs.neovim = {
     enable = true;
+    withRuby = false;
+    withPython3 = false;
     # Stable neovim-unwrapped from nixpkgs. The nightly overlay builds tree-sitter
     # via cargo, which fetches from static.crates.io; under the corporate Netskope
     # SSL-inspection proxy that fetch fails Python's strict CA check (the Netskope
@@ -106,9 +108,9 @@ in
       vtsls  # TypeScript/JavaScript LSP
       biome  # Biome (LSP + formatter + linter for JS/TS/JSON)
       gopls  # Go LSP
+      ruby-lsp  # Ruby LSP
 
       # Formatters
-      ruby-lsp  # Ruby LSP
       stylua
       nixpkgs-fmt
       gofumpt  # Stricter gofmt
