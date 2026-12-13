@@ -48,7 +48,6 @@
 - [ ] kubeseal → pkgs.kubeseal
 - [ ] minikube → pkgs.minikube
 - [ ] nginx → pkgs.nginx
-- [ ] ngrok → pkgs.ngrok
 - [ ] redis → pkgs.redis
 - [ ] telnet → pkgs.inetutils
 - [ ] terraform → pkgs.terraform
