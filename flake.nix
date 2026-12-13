@@ -77,6 +77,8 @@
                   ./hosts/${name}.nix
                 ];
                 home.stateVersion = "23.11";
+                # home-manager master still reports 26.11 while nixpkgs-unstable is 27.05
+                home.enableNixpkgsReleaseCheck = false;
               };
               home-manager.extraSpecialArgs = { inherit neovim-nightly-overlay arto gh-review-watcher; };
             }
